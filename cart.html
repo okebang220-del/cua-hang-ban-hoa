@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giỏ hàng - Flower Shop</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* CSS bổ sung dành riêng cho trang Giỏ hàng để đẹp hơn */
+    .cart-main {
+      padding: 40px 5%;
+      min-height: 60vh;
+    }
+    .cart-container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+    .cart-header-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 0.5fr;
+      padding: 15px;
+      background: var(--pink-soft);
+      border-radius: 10px;
+      font-weight: bold;
+      color: var(--pink-main);
+      margin-bottom: 15px;
+    }
+    .cart-item {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 0.5fr;
+      align-items: center;
+      padding: 15px;
+      border-bottom: 1px solid #eee;
+    }
+    .cart-item:last-child { border-bottom: none; }
+    .btn-remove {
+      background: #ffeded;
+      color: #ff4d4d;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .cart-summary {
+      margin-top: 30px;
+      text-align: right;
+      padding-top: 20px;
+      border-top: 2px dashed #ffdeeb;
+    }
+    .total-price-box {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    .total-price-box span { color: var(--pink-main); }
+    .cart-buttons {
+      display: flex;
+      justify-content: flex-end;
+      gap: 15px;
+    }
+    .btn-clear-all {
+      background: #f5f5f5;
+      color: #666;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .btn-checkout-final {
+      background: var(--pink-main);
+      color: white;
+      border: none;
+      padding: 12px 40px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 700;
+      box-shadow: 0 5px 15px rgba(255, 77, 148, 0.3);
+    }
+    .btn-checkout-final:hover { background: #e64485; transform: scale(1.02); }
+    .empty-msg { text-align: center; padding: 50px; font-size: 1.2rem; color: #888; }
+  </style>
+</head>
+<body>
+
+<header class="main-header">
+  <div class="header-container">
+    <div class="logo">🌸 <span>FlowerShop</span></div>
+    <nav class="nav-menu">
+      <a href="index.html">⬅ Quay lại cửa hàng</a>
+      <a href="#" class="cart-btn">🛒 Giỏ hàng (<span id="cartCount">0</span>)</a>
+    </nav>
+  </div>
+</header>
+
+<main class="cart-main">
+  <div class="cart-container">
+    <div class="section-title" style="text-align: left; margin-bottom: 20px;">
+      <h2>Giỏ hàng của bạn</h2>
+      <div class="underline" style="margin: 8px 0;"></div>
+    </div>
+
+    <div id="cartContent">
+      <div class="cart-header-row">
+        <span>Sản phẩm</span>
+        <span>Giá</span>
+        <span>Số lượng</span>
+        <span>Xóa</span>
+      </div>
+      
+      <div id="cartItems"></div>
+
+      <div class="cart-summary">
+        <div class="total-price-box">
+          Tổng thanh toán: <span id="totalPrice">0</span> VNĐ
+        </div>
+        <div class="cart-buttons">
+          <button class="btn-clear-all" onclick="clearCart()">🗑 Xóa tất cả</button>
+          <button class="btn-checkout-final" onclick="checkout()">💳 Thanh toán ngay</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="main-footer">
+  <div class="footer-bottom">© 2024 Flower Shop </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  // Chạy render ngay khi trang cart.html load xong
+  window.onload = function() {
+    renderCart();
+  };
+</script>
+</body>
+</html>

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flower Shop | Thế giới hoa tươi</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="main-header">
+  <div class="header-container">
+    <div class="logo">🌸 <span>FlowerShop Online</span></div>
+    <nav class="nav-menu">
+      <a href="index.html">Trang chủ</a>
+      
+      <div class="dropdown">
+        <a href="#products" class="dropbtn">Sản phẩm ▾</a>
+        <div class="dropdown-content">
+          <a href="javascript:void(0)" onclick="filterProducts('all')">Tất cả Hoa</a>
+          <a href="javascript:void(0)" onclick="filterProducts('cuoi')">Hoa Cưới</a>
+          <a href="javascript:void(0)" onclick="filterProducts('tet')">Hoa Tết</a>
+          <a href="javascript:void(0)" onclick="filterProducts('tuoi')">Hoa Tươi</a>
+        </div>
+      </div>
+      
+      <a href="#about-us">Giới thiệu</a>
+      <a href="#footer">Liên hệ</a>
+      <a href="#" class="login-btn">Đăng nhập</a>
+      <a href="cart.html" class="cart-btn">🛒 Giỏ hàng (<span id="cartCount">0</span>)</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero-banner" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('images/hoa.jpg');">
+  <div class="hero-content">
+    <span>Ưu đãi đặc biệt hôm nay</span>
+    <h1>GIẢM 20% CHO ĐƠN HÀNG <br>TRÊN 2.500.000Đ</h1>
+    <p>Mang vẻ đẹp thiên nhiên vào ngôi nhà của bạn</p>
+    <a href="#products" class="btn-hero">Mua ngay</a>
+  </div>
+</section>
+
+<section class="products" id="products">
+  <div class="section-title">
+    <h2 id="product-title">TẤT CẢ SẢN PHẨM</h2>
+    <div class="underline"></div>
+  </div>
+
+  <div class="product-list" id="flowerContainer">
+    
+    <div class="product-card" data-category="cuoi" data-price="120000">
+      <div class="product-img"><img src="images/hoa hong.jpg" alt="Hoa Hồng Đỏ"></div>
+      <div class="product-info">
+        <h3>Hoa Hồng Đỏ</h3>
+        <p class="price-display">120.000 VNĐ</p>
+        <div class="quantity-wrapper">
+          <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+          <input type="number" value="1" min="1" class="qty-input" readonly>
+          <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+        </div>
+        <div class="product-actions">
+          <button class="btn-secondary" onclick="addToCartWithQty(this, 'Hoa Hồng Đỏ')">Thêm vào giỏ</button>
+          <button class="btn-primary" onclick="buyNow(this, 'Hoa Hồng Đỏ')">Mua ngay</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="cuoi" data-price="130000">
+      <div class="product-img"><img src="images/hoababy.jpg" alt="Hoa BaBy"></div>
+      <div class="product-info">
+        <h3>Hoa Baby </h3>
+        <p class="price-display">130.000 VNĐ</p>
+        <div class="quantity-wrapper">
+          <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+          <input type="number" value="1" min="1" class="qty-input" readonly>
+          <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+        </div>
+        <div class="product-actions">
+          <button class="btn-secondary" onclick="addToCartWithQty(this, 'Hoa Baby')">Thêm vào giỏ</button>
+          <button class="btn-primary" onclick="buyNow(this, 'Hoa Baby')">Mua ngay</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="tet" data-price="130000">
+      <div class="product-img"><img src="images/hoacuc.jpg" alt="Hoa Cúc"></div>
+      <div class="product-info">
+        <h3>Hoa Cúc </h3>
+        <p class="price-display">130.000 VNĐ</p>
+        <div class="quantity-wrapper">
+          <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+          <input type="number" value="1" min="1" class="qty-input" readonly>
+          <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+        </div>
+        <div class="product-actions">
+          <button class="btn-secondary" onclick="addToCartWithQty(this, 'Hoa Cúc')">Thêm vào giỏ</button>
+          <button class="btn-primary" onclick="buyNow(this, 'Hoa Cúc')">Mua ngay</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="tuoi" data-price="130000">
+      <div class="product-img"><img src="images/hoadao.jpg" alt="Hoa Đào"></div>
+      <div class="product-info">
+        <h3>Hoa Đào</h3>
+        <p class="price-display">130.000 VNĐ</p>
+        <div class="quantity-wrapper">
+          <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+          <input type="number" value="1" min="1" class="qty-input" readonly>
+          <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+        </div>
+        <div class="product-actions">
+          <button class="btn-secondary" onclick="addToCartWithQty(this, 'Hoa Đào')">Thêm vào giỏ</button>
+          <button class="btn-primary" onclick="buyNow(this, 'Hoa Đào')">Mua ngay</button>
+        </div>
+      </div>
+    </div>
+
+     <div class="product-card" data-category="tuoi" data-price="120000">
+      <div class="product-img"><img src="images/hoadai.jpg" alt="Hoa Cỏ Dại"></div>
+      <div class="product-info">
+        <h3>Hoa Cỏ Dại</h3>
+        <p class="price-display">120.000 VNĐ</p>
+        <div class="quantity-wrapper">
+          <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+          <input type="number" value="1" min="1" class="qty-input" readonly>
+          <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+        </div>
+        <div class="product-actions">
+          <button class="btn-secondary" onclick="addToCartWithQty(this, 'Hoa Cỏ Dại')">Thêm vào giỏ</button>
+          <button class="btn-primary" onclick="buyNow(this, 'Hoa Cỏ Dại')">Mua ngay</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="tet" data-price="130000">
+      <div class="product-img"><img src="images/hoamai.jpg" alt="Hoa Mai"></div>
+      <div class="product-info">
+        <h3>Hoa Mai</h3>
+        <p class="price-display">130.000 VNĐ</p>
+        <div class="quantity-wrapper">
+          <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+          <input type="number" value="1" min="1" class="qty-input" readonly>
+          <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+        </div>
+        <div class="product-actions">
+          <button class="btn-secondary" onclick="addToCartWithQty(this, 'Hoa Mai')">Thêm vào giỏ</button>
+          <button class="btn-primary" onclick="buyNow(this, 'Hoa Mai')">Mua ngay</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="tuoi" data-price="130000">
+      <div class="product-img"><img src="images/hoahuongduong.jpg" alt="Hoa Hướng Dương"></div>
+      <div class="product-info">
+        <h3>Hoa Hướng Dương</h3>
+        <p class="price-display">130.000 VNĐ</p>
+        <div class="quantity-wrapper">
+          <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+          <input type="number" value="1" min="1" class="qty-input" readonly>
+          <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+        </div>
+        <div class="product-actions">
+          <button class="btn-secondary" onclick="addToCartWithQty(this, 'Hoa Hướng Dương')">Thêm vào giỏ</button>
+          <button class="btn-primary" onclick="buyNow(this, 'Hướng Dương')">Mua ngay</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="tuoi" data-price="130000">
+      <div class="product-img"><img src="images/hoagiay.jpg" alt="Hoa Giấy"></div>
+      <div class="product-info">
+        <h3>Hoa Giấy</h3>
+        <p class="price-display">130.000 VNĐ</p>
+        <div class="quantity-wrapper">
+          <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+          <input type="number" value="1" min="1" class="qty-input" readonly>
+          <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+        </div>
+        <div class="product-actions">
+          <button class="btn-secondary" onclick="addToCartWithQty(this, 'Hoa Giấy')">Thêm vào giỏ</button>
+          <button class="btn-primary" onclick="buyNow(this, 'Hoa Giấy')">Mua ngay</button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="product-card" data-category="tuoi" data-price="130000">
+      <div class="product-img"><img src="images/hoasen.jpg" alt="Hoa Sen"></div>
+      <div class="product-info">
+        <h3>Hoa Sen</h3>
+        <p class="price-display">130.000 VNĐ</p>
+        <div class="quantity-wrapper">
+          <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+          <input type="number" value="1" min="1" class="qty-input" readonly>
+          <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+        </div>
+        <div class="product-actions">
+          <button class="btn-secondary" onclick="addToCartWithQty(this, 'Hoa Sen')">Thêm vào giỏ</button>
+          <button class="btn-primary" onclick="buyNow(this, 'Hoa Sen')">Mua ngay</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="tuoi" data-price="130000">
+      <div class="product-img"><img src="images/linhlan.jpg"  alt="Hoa Lan"></div>
+        <h3>Hoa Lan</h3>
+        <p class="price-display">130.000 VNĐ</p>
+        <div class="quantity-wrapper">
+          <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+          <input type="number" value="1" min="1" class="qty-input" readonly>
+          <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+        </div>
+        <div class="product-actions">
+          <button class="btn-secondary" onclick="addToCartWithQty(this, 'Hoa Lan')">Thêm vào giỏ</button>
+          <button class="btn-primary" onclick="buyNow(this, 'Hoa Lan')">Mua ngay</button>
+        </div>
+      </div>
+    </div>
+
+  
+    </div>
+</section>
+
+<section id="about-us" class="about-section">
+    <div class="container">
+        <div class="section-title">
+            <h2>VỀ FLOWERSHOP ONLINE</h2>
+            <div class="underline"></div>
+        </div>
+
+        <div class="about-container">
+            <div class="about-images">
+                <img src="images/cuahang.jpg" alt="Cửa hàng hoa" class="main-about-img">
+                <div class="sub-images">
+                    <img src="images/0gian.jpg" alt="Không gian shop">
+                    <img src="images/bohoa.jpg" alt="Bó hoa mẫu">
+                </div>
+            </div>
+
+            <div class="about-text">
+                <h3>Khởi nguồn từ niềm đam mê vẻ đẹp tự nhiên</h3>
+                <p>
+                    Được thành lập từ năm 2024, <strong>FlowerShop</strong> không chỉ là một cửa hàng bán hoa, 
+                    mà còn là nơi gửi gắm những tâm tư, tình cảm qua từng cánh hoa rực rỡ. Chúng tôi tin rằng 
+                    mỗi đóa hoa đều mang một ngôn ngữ riêng, có thể thay bạn nói lời yêu thương.
+                </p>
+                <p>
+                    Tại đây, chúng tôi cam kết:
+                </p>
+                <ul class="about-features">
+                    <li>🌸 Hoa tươi nhập mới mỗi ngày.</li>
+                    <li>🎨 Thiết kế mẫu hoa theo yêu cầu riêng.</li>
+                    <li>🚚 Giao hàng hỏa tốc trong 2 giờ.</li>
+                </ul>
+                <a href="#footer" class="btn-contact">Liên hệ tư vấn ngay</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section id="seller-info" class="seller-section">
+  <div class="section-title">
+    <h2>Đội Ngũ Quản Lý</h2>
+    <div class="underline"></div>
+  </div>
+  <div class="seller-container">
+    <div class="seller-card">
+      <div class="seller-avatar"><img src="images/bang.jpg" alt="Đặng Băng Băng"></div>
+      <h3>Đặng Băng Băng</h3>
+      <p class="position">Chủ cửa hàng / Quản lý chính</p>
+    </div>
+    <div class="seller-card">
+      <div class="seller-avatar"><img src="images/duyenngo.jpg" alt="Ngô Đặng Anh Duyên"></div>
+      <h3>Ngô Đặng Anh Duyên</h3>
+      <p class="position">Nhân Viên</p>
+    </div>
+  </div>
+</section>
+
+<footer class="main-footer" id="footer">
+  <div class="footer-container">
+    <div class="footer-column">
+      <h3>Liên kết nhanh</h3>
+      <ul>
+        <li><a href="index.html">Trang chủ</a></li>
+        <li><a href="#products">Sản phẩm</a></li>
+        <li><a href="#seller-info">Giới thiệu</a></li>
+        <li><a href="#footer">Liên hệ</a></li>
+      </ul>
+    </div>
+    <div class="footer-column">
+      <h3>Thông tin liên hệ</h3>
+      <p>📍 79 ĐT743, Binh Hoà, Thuận An, Bình Dương, Việt Nam</p>
+      <p>📞 098 626 56 79</p>
+      <p>📧 truongtccnbd@gmail.com</p>
+    </div>
+    <div class="footer-column map-column">
+      <h3>Bản đồ</h3>
+      <div class="map-responsive">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3917.8313326351667!2d106.73750307480685!3d10.900419889256003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3174d83c1116183d%3A0xfa754495eeb43247!2zVHLGsOG7nW5nIFRydW5nIEPhuqVwIEPDtG5nIE5naGnhu4dwIELDrG5oIETGsMahbmc!5e0!3m2!1svi!2s!4v1769605282171!5m2!1svi!2s" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2024 Flower Shop </div>
+</footer>
+
+<div id="loginModal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="toggleLogin()">&times;</span>
+    
+    <div id="loginSection">
+      <h2>Chào mừng bạn trở lại!</h2>
+      <p>Đăng nhập để nhận thêm nhiều ưu đãi từ FlowerShop</p>
+      <form>
+        <div class="input-group">
+          <label>Email hoặc Số điện thoại</label>
+          <input type="text" placeholder="Nhập email của bạn..." required>
+        </div>
+        <div class="input-group">
+          <label>Mật khẩu</label>
+          <input type="password" placeholder="Nhập mật khẩu..." required>
+        </div>
+        <button type="submit" class="btn-login-submit">Đăng nhập ngay</button>
+        <div class="form-footer">
+          <span>Chưa có tài khoản? <a href="javascript:void(0)" onclick="switchForm('register')">Đăng ký ngay</a></span>
+        </div>
+      </form>
+    </div>
+
+    <div id="registerSection" style="display: none;">
+      <h2>Tạo tài khoản mới</h2>
+      <p>Tham gia cộng đồng yêu hoa cùng FlowerShop</p>
+      <form>
+        <div class="input-group">
+          <label>Họ và tên</label>
+          <input type="text" placeholder="Nhập họ tên của bạn..." required>
+        </div>
+        <div class="input-group">
+          <label>Số điện thoại / Email</label>
+          <input type="email" placeholder="Nhập email hoặc số điện thoại..." required>
+        </div>
+        <div class="input-group">
+          <label>Mật khẩu</label>
+          <input type="password" placeholder="Tạo mật khẩu..." required>
+        </div>
+        <div class="input-group">
+          <label>Xác nhận mật khẩu</label>
+          <input type="password" placeholder="Nhập lại mật khẩu..." required>
+        </div>
+        <button type="submit" class="btn-login-submit">Đăng ký thành viên</button>
+        <div class="form-footer">
+          <span>Đã có tài khoản? <a href="javascript:void(0)" onclick="switchForm('login')">Đăng nhập ngay</a></span>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
